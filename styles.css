@@ -1,0 +1,322 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    color: #ffffff;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    cursor: none;
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1.2rem;
+    color: #ffffff;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(255, 255, 255, 0.4),
+        2px 2px 4px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 1.3rem;
+    opacity: 0.95;
+    color: #ffffff;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-shadow: 
+        0 0 8px rgba(255, 255, 255, 0.6),
+        0 0 16px rgba(255, 255, 255, 0.4),
+        1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para flores reales que crecen */
+.flower {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Tallo de la flor */
+.flower::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 60px;
+    background: linear-gradient(to top, #2d5016, #4a7c59);
+    border-radius: 2px;
+    box-shadow: 0 0 5px rgba(77, 124, 89, 0.3);
+}
+
+/* Hojas del tallo */
+.flower .leaf {
+    position: absolute;
+    width: 12px;
+    height: 20px;
+    background: linear-gradient(45deg, #2d5016, #4a7c59);
+    border-radius: 50% 0 50% 0;
+    transform-origin: bottom center;
+}
+
+.flower .leaf:nth-child(1) {
+    bottom: 25px;
+    left: 45%;
+    transform: rotate(-30deg);
+    animation: leafGrow 0.8s ease-out 0.2s both;
+}
+
+.flower .leaf:nth-child(2) {
+    bottom: 35px;
+    left: 52%;
+    transform: rotate(30deg);
+    animation: leafGrow 0.8s ease-out 0.3s both;
+}
+
+/* Centro de la flor (disco floral) */
+.flower .center {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle, #8b4513 30%, #a0522d 70%);
+    border-radius: 50%;
+    z-index: 3;
+    animation: centerGrow 0.5s ease-out 0.4s both;
+}
+
+/* Pétalos de la flor */
+.flower .petal {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform-origin: center bottom;
+    width: 20px;
+    height: 30px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #fff176 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+    animation: petalGrow 0.6s ease-out 0.5s both;
+}
+
+.flower .petal:nth-child(3) { transform: translateX(-50%) rotate(0deg); }
+.flower .petal:nth-child(4) { transform: translateX(-50%) rotate(45deg); }
+.flower .petal:nth-child(5) { transform: translateX(-50%) rotate(90deg); }
+.flower .petal:nth-child(6) { transform: translateX(-50%) rotate(135deg); }
+.flower .petal:nth-child(7) { transform: translateX(-50%) rotate(180deg); }
+.flower .petal:nth-child(8) { transform: translateX(-50%) rotate(225deg); }
+.flower .petal:nth-child(9) { transform: translateX(-50%) rotate(270deg); }
+.flower .petal:nth-child(10) { transform: translateX(-50%) rotate(315deg); }
+
+/* Animaciones de crecimiento */
+@keyframes leafGrow {
+    0% {
+        transform: scale(0) rotate(var(--rotation, 0deg));
+        opacity: 0;
+    }
+    50% {
+        transform: scale(0.7) rotate(var(--rotation, 0deg));
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1) rotate(var(--rotation, 0deg));
+        opacity: 1;
+    }
+}
+
+@keyframes centerGrow {
+    0% {
+        transform: translateX(-50%) scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes petalGrow {
+    0% {
+        transform: translateX(-50%) rotate(var(--rotation, 0deg)) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translateX(-50%) rotate(var(--rotation, 0deg)) scale(0.6);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(-50%) rotate(var(--rotation, 0deg)) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animación de desvanecimiento */
+@keyframes flowerFade {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-20px);
+    }
+}
+
+.flower {
+    animation: flowerFade 3s ease-in-out forwards;
+}
+
+/* Efectos de brillo en las flores */
+.flower .petal::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+}
+
+/* Partículas de polen */
+.flower .pollen {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #ffd700;
+    border-radius: 50%;
+    animation: pollenFloat 3s ease-in-out infinite;
+}
+
+.flower .pollen:nth-child(11) {
+    top: 5px;
+    left: 55%;
+    animation-delay: 0s;
+}
+
+.flower .pollen:nth-child(12) {
+    top: 8px;
+    right: 30%;
+    animation-delay: 1s;
+}
+
+.flower .pollen:nth-child(13) {
+    top: 12px;
+    left: 35%;
+    animation-delay: 2s;
+}
+
+@keyframes pollenFloat {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.6;
+    }
+    25% {
+        transform: translateY(-5px) translateX(3px);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-8px) translateX(-2px);
+        opacity: 0.8;
+    }
+    75% {
+        transform: translateY(-3px) translateX(-4px);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    p {
+        font-size: 1rem;
+    }
+    
+    .flower {
+        width: 45px;
+        height: 60px;
+    }
+    
+    .flower .petal {
+        width: 15px;
+        height: 22px;
+    }
+    
+    .flower::before {
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.4rem;
+        line-height: 1.3;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+    
+    .flower {
+        width: 35px;
+        height: 50px;
+    }
+    
+    .flower .petal {
+        width: 12px;
+        height: 18px;
+    }
+    
+    .flower::before {
+        height: 35px;
+    }
+}
